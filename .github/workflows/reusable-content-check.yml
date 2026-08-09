@@ -18,6 +18,6 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install validation dependencies
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate curriculum schema and safety rules
         run: npm run content:validate
