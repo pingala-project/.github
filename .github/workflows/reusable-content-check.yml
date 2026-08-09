@@ -1,0 +1,23 @@
+name: Reusable content checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out proposed content
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install validation dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Validate curriculum schema and safety rules
+        run: npm run content:validate
